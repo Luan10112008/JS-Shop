@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Checkout</title>
+</head>
+
+<body>
+
+<input id="preco" type="text" placeholder="Preço">
+<input id="qtd" type="text" placeholder="Quantidade">
+<input id="cupom" type="text" placeholder="Cupom (true/false)">
+<button onclick="calcular()">Calcular</button>
+
+<p id="resultado"></p>
+
+<script>
+function calcular() {
+    let preco = parseFloat(document.getElementById("preco").value);
+    let quantidade = parseInt(document.getElementById("qtd").value);
+    let cupom = document.getElementById("cupom").value === "true";
+
+    if (isNaN(preco) || isNaN(quantidade)) {
+        document.getElementById("resultado").innerText = "Erro: valor inválido.";
+        return;
+    }
+
+    let subtotal = preco * quantidade;
+
+    if (cupom) {
+        subtotal *= 0.9;
+    }
+
+    let totalFormatado = subtotal.toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+    });
+
+    document.getElementById("resultado").innerText = totalFormatado;
+}
+</script>
+
+</body>
+</html>
